@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>game-pong | @jmjlabs Real-Time Arcade Physics Engine</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>game-pong</h1>
+      </div>
+      <div class="controls">
+        <label class="control-group">
+          <span>Mode</span>
+          <select id="mode-select" aria-label="Game Mode">
+            <option value="single" selected>1P vs Predictive AI</option>
+            <option value="versus">2P Local Versus</option>
+          </select>
+        </label>
+        <label class="control-group" id="difficulty-wrap">
+          <span>AI Tier</span>
+          <select id="difficulty-select" aria-label="AI Difficulty">
+            <option value="standard">Standard</option>
+            <option value="veteran" selected>Veteran</option>
+            <option value="architect">Architect</option>
+          </select>
+        </label>
+        <button id="sound-btn" type="button" class="btn">Audio: On</button>
+        <button id="reset-btn" type="button" class="btn btn-primary">New Match</button>
+      </div>
+    </header>
+
+    <section class="stage-wrap">
+      <canvas id="pong-canvas" width="960" height="560" aria-label="Pong Arena"></canvas>
+    </section>
+
+    <footer class="statusbar">
+      <div class="keyhints">
+        <span><strong>Left Paddle:</strong> W / S or Touch Drag</span>
+        <span><strong>Right Paddle (2P):</strong> &uarr; / &darr;</span>
+        <span><strong>Serve / Pause:</strong> Space / P</span>
+      </div>
+      <div class="telemetry" id="telemetry">120 Hz Fixed Physics | Ready</div>
+    </footer>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
